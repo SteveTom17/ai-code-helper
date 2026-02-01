@@ -1,11 +1,9 @@
 package com.yupi.aicodehelper.ai;
 
+import dev.langchain4j.service.Result;
 import jakarta.annotation.Resource;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
-
-import static org.junit.jupiter.api.Assertions.*;
-
 @SpringBootTest
 class AiCodeHelperServiceFactoryTest {
 
@@ -15,5 +13,18 @@ class AiCodeHelperServiceFactoryTest {
     void aiCodeHelperService() {
         String result = aiCodeHelperService.chat("你好，我是程序员鱼皮");
         System.out.println(result);
+    }
+    @Test
+    void chatWithMemory() {
+        String result = aiCodeHelperService.chat("你好，我是程序员yupi");
+        System.out.println(result);
+        result = aiCodeHelperService.chat("你好，还记得我是谁吗？");
+        System.out.println(result);
+    }
+    @Test
+    void chatWithRag() {
+        Result<String> result = aiCodeHelperService.chatWithRag("请你推荐一些值得学习的项目");
+        System.out.println(result.sources());
+        System.out.println(result.content());
     }
 }
