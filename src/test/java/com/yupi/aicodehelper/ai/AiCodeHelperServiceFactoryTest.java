@@ -27,4 +27,9 @@ class AiCodeHelperServiceFactoryTest {
         System.out.println(result.sources());
         System.out.println(result.content());
     }
+    @Test
+    void chatWithMcp() {
+        String result = aiCodeHelperService.chat("你好，请你介绍一些面试鸭这个网站");
+        System.out.println(result);
+    }
 }
