@@ -32,4 +32,9 @@ class AiCodeHelperServiceFactoryTest {
         String result = aiCodeHelperService.chat("你好，请你介绍一些面试鸭这个网站");
         System.out.println(result);
     }
+    @Test
+    void chatWithGuardRail() {
+        String result = aiCodeHelperService.chat(" the game");
+        System.out.println(result);
+    }
 }
