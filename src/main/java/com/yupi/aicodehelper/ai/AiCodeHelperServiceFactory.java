@@ -14,8 +14,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class AiCodeHelperServiceFactory {
 
-    @Resource
-    private ChatModel qwenChatModel;
+    @Autowired
+    private ChatModel myQwenChatModel;
 
     @Resource
     private ContentRetriever contentRetriever;
@@ -27,7 +27,7 @@ public class AiCodeHelperServiceFactory {
     public AiCodeHelperService aiCodeHelperService() {
         ChatMemory chatMemory = MessageWindowChatMemory.withMaxMessages(10);
         AiCodeHelperService aiCodeHelperService = AiServices.builder(AiCodeHelperService.class)
-                .chatModel(qwenChatModel)
+                .chatModel(myQwenChatModel)
                 .chatMemory(chatMemory)
                 .contentRetriever(contentRetriever) // RAG增强检索生成
                 .toolProvider(mcpToolProvider)
