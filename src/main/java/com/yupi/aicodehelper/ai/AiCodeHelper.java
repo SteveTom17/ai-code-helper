@@ -7,14 +7,15 @@ import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.chat.response.ChatResponse;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 @Service
 @Slf4j
 public class AiCodeHelper {
 
-    @Resource
-    private ChatModel qwenChatModel;
+    @Autowired
+    private ChatModel myQwenChatModel;
 
     // 设置系统提示词
     private final String SYSTEM_MESSAGE = """
@@ -29,7 +30,7 @@ public class AiCodeHelper {
     public String chat(String message){
         SystemMessage systemMessage = SystemMessage.from(message);
         UserMessage userMessage = UserMessage.from(message);
-        ChatResponse  chatResponse = qwenChatModel.chat(systemMessage,userMessage);
+        ChatResponse  chatResponse = myQwenChatModel.chat(systemMessage,userMessage);
         AiMessage aiMessage = chatResponse.aiMessage();
         log.info("AI输出的内容为:" + aiMessage.toString());
         return aiMessage.text();
