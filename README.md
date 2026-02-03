@@ -100,3 +100,12 @@ java -jar target/ai-code-helper.jar
 ## 贡献指南
 
 欢迎提交 Issue 和 Pull Request。
+
+## 前端部分
+效果展示：
+![输入图片说明](ai%E7%BC%96%E7%A8%8B%E5%8A%A9%E6%89%8B.png)
+vue项目，
+安装依赖
+```npm install
+启动：
+```npm run dev
